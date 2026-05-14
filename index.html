@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="description" content="DahyeJeong website">
+  <meta property="og:title" content="DahyeJeong">
+  <meta property="og:image" content="images/main-thumbnail.jpg">
+  <title>DahyeJeong</title>
+  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crete+Round:ital@0;1&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css?v=10001">
+
+</head>
+
+<body>
+  <header class="fixed-header">
+    <div class="my-name" onclick="goHome()">DAHYE  JEONG</div>
+
+    <!-- 메뉴 바로 노출 -->
+    <nav class="nav-menu" id="main-nav">
+      <div class="menu-item" onclick="toggleWorks(this)">Works</div>
+      <div id="works-submenu" class="sub-menu">
+        <div class="sub-item" onclick="openProject('APT_604',this)">APT 604</div>
+        <div class="sub-item" onclick="openProject('Interrupted_Sleep',this)">Interrupted Sleep</div>
+        <div class="sub-item" onclick="openProject('Parting',this)">Parting</div>
+        <div class="sub-item" onclick="openProject('Keep_Moving',this)">Keep Moving</div>
+        <div class="sub-item" onclick="openProject('Noise_Maker',this)">Noise Maker</div>
+        <div class="sub-item" onclick="openProject('Abstand',this)">Abstand</div>
+        <div class="sub-item" onclick="openProject('Leg_Exercises',this)">Leg Exercises</div>
+        <div class="sub-item" onclick="openProject('High_and_Far',this)">High and Far</div>
+        <div class="sub-item" onclick="openProject('The_Graze',this)">The Graze</div>
+        <div class="sub-item" onclick="openProject('External',this)">External</div>
+      </div>
+
+      <div class="menu-item" onclick="openInfo('about',this)">About</div>
+      <div class="menu-item" onclick="openInfo('contact',this)">Contact</div>
+    </nav>
+  </header>
+
+  <div id="all-details-storage" style="display:none;">
+    <div id="APT_604" class="project-detail"></div>
+    <div id="Interrupted_Sleep" class="project-detail"></div>
+    <div id="Parting" class="project-detail"></div>
+    <div id="Keep_Moving" class="project-detail"></div>
+    <div id="Noise_Maker" class="project-detail"></div>
+    <div id="Abstand" class="project-detail"></div>
+    <div id="Leg_Exercises" class="project-detail"></div>
+    <div id="High_and_Far" class="project-detail"></div>
+    <div id="The_Graze" class="project-detail"></div>
+    <div id="External" class="project-detail"></div>
+    <div id="about" class="project-detail"></div>
+    <div id="contact" class="project-detail"></div>
+  </div>
+
+  <div id="home-view"></div>
+
+  <div id="work-view" class="page-section">
+    <div class="work-content"></div>
+  </div>
+
+  
+
+  <script src="js/main.js"></script>
+  <script>
+    // 1. 브라우저의 스크롤 복원 기능을 수동(manual)으로 설정
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+
+    // 2. 페이지 로드 시 즉시 맨 위(0,0)로 이동
+    window.scrollTo(0, 0);
+
+    // 3. 만약 위 코드로 안 된다면 아주 짧은 지연 시간을 줍니다.
+    window.onload = function() {
+        setTimeout(function() {
+            window.scrollTo(0, 0);
+        }, 10);
+    };
+</script>
+
+<!-- 모든 섹션이 끝나는 지점에 추가 -->
+<footer class="site-footer">
+    © 2026 Dahye Jeong. All rights reserved.
+</footer>
+
+</body>
+</html>

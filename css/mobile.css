@@ -1,0 +1,222 @@
+/* ========================================= */
+/* 모바일 전용 CSS - 통합 수정 버전 */
+/* ========================================= */
+* {
+  box-sizing: border-box !important;
+  max-width: 100% !important; /* 어떤 요소도 화면 폭을 넘지 못하게 함 */
+}
+
+@media (max-width: 768px) {
+    
+
+  html, body {
+    
+    height: auto !important;
+    min-height: 100% !important;
+    position: relative !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: auto !important;
+    font-family: 'Helvetica','Arial',sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 14px !important;
+    color: #000000 !important;
+    letter-spacing: 0.02em !important;
+
+    display: flex !important;           /* 수직 기차 구조 */
+    flex-direction: column !important;  
+    margin: 0;
+    padding: 0;
+    height: auto !important;
+    min-height: 100dvh !important;      /* 화면 높이 100% 확보 */
+  }
+
+
+  /* ───────────────────────────────
+     1️⃣ 헤더 및 메뉴 */
+  .fixed-header {
+    position: relative !important; /* 스크롤 가능하도록 해제 */
+    display: flex;
+    flex-direction: column;
+    width: 100% !important;
+    padding: 40px 10px 20px 10px !important; 
+    box-sizing: border-box !important;
+    top: 0 !important;
+    left: 0 !important;
+  }
+
+  .nav-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;             
+    margin-top: 15px !important;     
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .menu-item, .sub-item {
+    font-size: 14px !important;
+    font-weight: 400 !important;  /* 굵기 (보통 400, 얇게는 300) */
+    color: #000 !important;
+    margin: 0 !important;
+    font-family: 'Helvetica', 'Arial', sans-serif !important; /* 글꼴 */
+    letter-spacing: 0.02em !important; /* 자간 */
+  }
+.menu-item.active-menu {
+    background-color: #b4d5fe !important; 
+    font-weight: 400 !important; /* 활성화 시 굵기 유지 */
+}
+
+.sub-item.active-sub {
+    background-color: transparent !important; /* 배경색 제거 */
+    text-decoration: underline !important;    /* 밑줄 추가 */
+    text-underline-offset: 4px !important;     /* 밑줄과 글자 사이 간격 */
+    font-weight: 400 !important;
+}
+
+  .sub-menu {
+    display: none !important;
+    flex-direction: column !important;
+    height: auto !important;
+    max-height: none !important;
+    gap: 8px !important;
+    padding: 10px 0 !important;
+    overflow: visible !important;
+  }
+
+  .sub-menu.show { display: flex !important; }
+
+  /* ───────────────────────────────
+     2️⃣ 프로젝트 상세 구조 */
+  .project-detail.active-mobile {
+    display: block !important;
+    width: 100% !important;
+   padding: 10px 5px 10px 5px !important;
+    margin: 10px 0 !important;
+  }
+
+  .project-container {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 25px !important;
+  }
+
+  .project-text-column {
+    order: 1 !important;
+    width: 100% !important;
+    padding: 0  !important; /* 부모 컨테이너 패딩 활용 */
+    box-sizing: border-box !important;
+    position: relative !important;
+    top: 0 !important;
+  }
+
+  .project-media-column {
+    order: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 9px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .standalone-video {
+  order: 3 !important; /* 세 번째: 영상 */
+  width: 100% !important;
+}
+
+  /* [수정] 이미지/영상 가로 정렬 및 너비 통일 */
+  .photo-item, .standalone-video {
+    width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .photo-item img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  .video-container {
+    width: 100% !important;
+    padding-bottom: 56.25% !important; 
+    height: 0 !important;
+    position: relative !important;
+  }
+
+  .video-container iframe {
+    position: absolute !important;
+    top: 0; left: 0;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* ───────────────────────────────
+     3️⃣ 홈/공통 설정 */
+ #home-view {
+  min-height: 80dvh !important;
+    width: 100%;
+    flex: 1 !important; /* 내용이 적어도 공간을 차지해서 푸터를 아래로 밉니다 */
+}
+
+  #top-btn { display: none !important; }
+
+  /* 기본적으로 모바일 상세 페이지 내 타이틀은 숨김 */
+.project-detail .project-title { 
+  display: none !important; 
+}
+
+.project-detail#about .project-title,
+    .project-detail#contact .project-title {
+        display: block !important;
+        font-size: 14px !important;
+        margin-bottom: 20px !important;
+        /* 굵기나 스타일은 메뉴와 맞추시면 됩니다 */
+    }
+
+    .site-footer {
+    color: #878787;            /* 기본 텍스트 색상 */
+    flex-shrink: 0;                     /* 푸터 크기 유지 */
+    width: 100%;
+    text-align: center;
+    padding: 30px 0 !important;
+    background-color: #d6d6d6;
+    font-size: 10px;
+    /* 💡 내용이 적어도 무조건 바닥으로 가는 마법 */
+    margin-top: auto !important;
+    z-index: 10;
+
+    }
+
+     .page-section {
+        padding-left: 20px !important; /* 데스크톱의 280px를 무시 */
+        padding-right: 20px !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+    
+    .page-section.active {
+       display: block !important;
+    /* 💡 본문이 남는 공간을 다 차지해서 푸터를 화면 맨 밑으로 밉니다 */
+    flex: 1 !important; 
+    min-height: auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    padding-bottom: 40px !important;    /* 푸터와의 최소 간격 */
+    box-sizing: border-box !important;
+    width: 100% !important;
+    }
+     
+  }
+
+   
+
+   
+  
+
+
+
+

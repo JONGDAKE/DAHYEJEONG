@@ -1,0 +1,271 @@
+/* ============================================================
+   DAHYE JEONG Portfolio - 데스크톱 전용 스타일 (style.css)
+   ============================================================ */
+
+html { 
+    scroll-behavior: smooth; 
+}
+
+body {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color:#d6d6d6;
+    color: #1d1d1f;
+    height: auto;
+    min-height: 100%;
+    overflow-y: visible;
+    overflow-x: hidden;
+}
+
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    padding: 50px 0 0 50px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.my-name { 
+    font-size: 14.5px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    cursor: pointer;
+      font-family: "Crete Round", serif !important;
+    /* font-family: "DM Serif Text", serif; /* 고르신 폰트 이름을 여기에 넣으세요 */
+}
+
+.nav-menu { 
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+
+.menu-item { 
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: fit-content;
+    padding: 2px 4px 2px 0;
+    margin: 0 !important;
+    line-height: 1.4;
+}
+
+.menu-item:hover, .menu-item.active-menu { 
+    background-color: #b4d5fe; 
+    
+}
+
+.sub-menu {
+    display: flex;
+    flex-direction: column;
+    max-height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding:  0;
+    list-style: none;
+    transition: max-height 0.8s ease, margin 0.5s ease;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+
+.sub-menu.show {
+    max-height: 800px;
+    margin: 5px 0 !important;
+}
+
+.sub-item {
+    font-size: 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    width: fit-content;
+    padding: 0 4px;
+    padding-left: 0 !important;
+}
+
+.sub-item:last-child { margin-bottom: 0; }
+
+.sub-item:hover, .sub-item.active-sub {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.page-section {
+    display: none;
+    padding: 50px 60px 100px 280px;
+    box-sizing: border-box;
+    width: 100%;
+    position: relative;
+    z-index: 100;
+    background-color:#d6d6d6;
+    min-height: 85vh;
+}
+
+.page-section.active { 
+    display: block !important;
+}
+
+.work-content > *:first-child,
+.project-detail > *:first-child,
+.project-container > *:first-child,
+.project-text-column > *:first-child,
+.project-media-column > *:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.project-detail {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: 0.6fr 1.3fr;
+    gap: 50px;
+    align-items: start !important;
+    width: 100%;
+}
+
+.project-media-column {
+    display: flex;
+    grid-column: 2; /* 오른쪽 칸에 위치 */
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    border: none;
+}
+
+.photo-item { width: 100%; margin: 0; }
+.photo-item img { width: 100%; height: auto; display: block; }
+.photo-item figcaption {
+    font-size: 10px;
+    color: #888;
+    text-align: right;
+    margin-top: 12px;
+    letter-spacing: 0.05em;
+}
+
+.project-text-column {
+    position: sticky;
+    top: 50px;
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+}
+
+.project-title { font-style: italic; margin-bottom: 5px; }
+.project-year { margin-bottom: 25px; color: #555; }
+.project-info-section { margin-bottom: 25px; }
+.component-list { padding-left: 18px; margin-top: 5px; list-style-type: disc; }
+.component-list li { margin-bottom: 8px; }
+
+.project-text-column.about-only {
+    width: 100% !important;
+    max-width: 1100px !important;
+    flex: 1 !important;
+}
+
+.project-container:has(.about-only) {
+    display: block;
+}
+
+.email-link {
+    color: inherit;
+    text-decoration: none;
+    padding: 0 ;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.email-link:hover {
+    background-color: #b4d5fe;
+    color: #000000 !important;
+}
+
+.cv-link {
+    color: #000000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s ease;
+}
+
+.cv-link:hover { opacity: 0.5; }
+
+#home-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color:  #d6d6d6;
+    z-index: 0;
+    pointer-events: none;
+}
+
+img { 
+    margin-top: 0;
+    vertical-align: top;
+}
+/*
+.project-container:has(.standalone-video):not(:has(.photo-item)) {
+  display: grid;
+  grid-template-columns: 0.6fr 1.3fr;
+  gap: 50px;
+  align-items: start;
+}
+.project-container:has(.standalone-video):not(:has(.photo-item)) .standalone-video {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 0 !important;
+}
+  
+.project-container:has(.photo-item) .project-media-column {
+  grid-column: 2;
+  grid-row: 1;
+}
+*/
+/* style.css 에서 이 부분을 찾아서 아래처럼 되어 있는지 확인 (숨기면 안 됨) */
+.project-title {
+    display: block; /* 또는 이 설정이 아예 없어도 무관합니다 */
+}
+
+.site-footer {
+    text-align: center;
+    font-size: 10px;            /* caption과 동일한 크기 */
+    color: #878787;            /* 기본 텍스트 색상 */
+    letter-spacing: 0.05em;    /* caption과 동일한 자간 */
+    line-height: 1.4;
+    padding: 60px 0;/* 왼쪽 패딩(280px)을 줘서 콘텐츠 중앙에 맞춤 */
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #d6d6d6; /* 배경색 통일 */
+}
